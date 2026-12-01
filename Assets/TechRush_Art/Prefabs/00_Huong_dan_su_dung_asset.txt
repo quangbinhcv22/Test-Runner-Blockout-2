@@ -1,0 +1,267 @@
+TECHRUSH | HƯỚNG DẪN SỬ DỤNG ASSET 3D
+Tài liệu bàn giao cho Developer — Scene / Level Design
+Cập nhật: 02/12/2026
+======================================================================
+
+MỤC ĐÍCH
+- Tra cứu chức năng, vị trí và cách phối hợp từng prefab trong gameplay.
+- Số trong tài liệu là số hiệu prefab: ví dụ [46] = asset_46.prefab.
+- Các cụm ghép là gợi ý bố trí mỹ thuật, không phải prefab ghép sẵn.
+- Dùng kích thước chuẩn đã thiết lập; xem Scene Test để đối chiếu
+  hướng mặt tiền, vị trí và tỷ lệ thực tế.
+
+01. SƠ ĐỒ TỔNG QUAN
+======================================================================
+
+TECHRUSH
+|
++-- NỀN ĐƯỜNG DÙNG CHUNG
+|   +-- [75] Đường + bó vỉa + hai vỉa hè
+|
++-- CHẶNG 1 — HIỆN TẠI
+|   +-- Nhà phố: 1–8, 11–12
+|   +-- Gian hàng Tết: 9–10, 69–70
+|   +-- Đèn đường: 39
+|   +-- Điểm nhấn: 71
+|   +-- Vật cản: 46 (né), 47 (nhảy), 48 (trượt)
+|
++-- CHẶNG 2 — ĐANG CHUYỂN ĐỔI
+|   +-- Nhà phố hiện đại: 43–45, 66–68
+|   +-- Thi công: 40, 57, 64–65
+|   +-- Kiosk / đèn cờ: 41–42
+|   +-- Công trình bắc ngang: 72
+|   +-- Vật cản: 49 (né), 50 (nhảy), 51 (trượt)
+|
++-- CHẶNG 3 — TƯƠNG LAI
+|   +-- Kiến trúc tương lai: 58–63
+|   +-- Hạ tầng trên cao: 73 + 74
+|   +-- Vật cản: 52 (né), 53 (nhảy), 54 (trượt)
+|
++-- TRANG TRÍ DÙNG CHUNG
+|   +-- Cây, chậu, bồn cây: 13–22
+|   +-- Trang trí Tết: 23–25
+|   +-- Biển hiệu / biển chỉ dẫn / màn hình: 26–34
+|
++-- VẬT PHẨM THU THẬP
+    +-- [55] Đồng xu hoa mai
+    +-- [56] Khung sticker
+    +-- 6 prefab sticker riêng (xem mục 07)
+
+02. NỀN ĐƯỜNG — DÙNG CHUNG CẢ 3 CHẶNG
+======================================================================
+
+[75] Module đường hợp nhất
+  - Một mesh, một material, một texture; đường 3 làn ở giữa.
+  - Mặt đường: 7,5 x 7,5 m.
+  - Mỗi bên: 20 x 10 viên gạch 0,75 m; bó vỉa rộng 0,25 m.
+  - Tổng chiều rộng 38 m; vỉa hè cao hơn đường 0,235 m.
+  - Lặp module theo trục X local, bước 7,5 m (với scale 1).
+  - Giữ cùng hướng và cùng cao độ để các đầu module nối khít.
+  - Nếu hệ thống chạy theo trục Z world, xoay đồng bộ cả cụm sao
+    cho trục dài local X trùng hướng chạy.
+  - Collider mặt đường nên dùng collider đơn giản của gameplay;
+    mesh mỹ thuật không có đáy, không tự coi là khối đặc.
+  - Dùng [75] làm nền chính; không xếp thêm lớp mặt đường / vỉa hè
+    khác lên trên gây chồng mặt và z-fighting.
+
+MẶT BẰNG MINH HỌA (không theo tỷ lệ)
+
+    VỈA HÈ TRÁI      | LÀN 1 | LÀN 2 | LÀN 3 |     VỈA HÈ PHẢI
+    Nhà / cây / biển |       |   ^   |       | Nhà / cây / biển
+    Quầy / chậu cây  |       |   |   |       | Quầy / chậu cây
+                     |      hướng chạy       |
+    -----------------+-------+-------+-------+-----------------
+    Nhà / cây / biển |       |   ^   |       | Nhà / cây / biển
+                     |       |   |   |       |
+                     +-------+-------+-------+
+                         Nối module [75]
+
+03. CHẶNG 1 — HIỆN TẠI
+======================================================================
+
+KIẾN TRÚC VÀ QUẦY HÀNG — đặt trên hai vỉa hè
+  [01] Nhà một tầng, cửa sắt.
+  [02] Nhà một tầng, mái che và cửa xanh.
+  [03] Nhà hai tầng, cửa cuốn xanh.
+  [04] Nhà phố hai tầng, cửa hàng mái đỏ.
+  [05] Nhà phố có biển Chợ Tết.
+  [06] Nhà góc hai tầng, mặt tiền cửa hàng.
+  [07] Nhà một tầng, mặt tiền xanh.
+  [08] Cửa hàng một tầng, mái che sọc xanh.
+  [09] Quầy quà Tết, mái sọc đỏ trắng.
+  [10] Quầy hoa Tết, mái đỏ.
+  [11] Nhà mái ngói đỏ, một tầng.
+  [12] Nhà mái ngói đỏ, hai tầng.
+  [69] Quầy hàng Tết mái sọc, hàng hóa bày phía trước.
+  [70] Gian hàng Tết mái ngói, trang trí hoa.
+  [39] Đèn đường thông thường — đặt sát phía trong bó vỉa.
+  [71] Cổng di sản — điểm nhấn bắc ngang tuyến đường;
+       căn khoảng thông xe và chiều cao nhân vật.
+
+GỢI Ý CỤM GHÉP
+  - Dãy phố: 1–8, 11–12 + cây 15/16 + đèn 39.
+  - Chợ Tết: 5 + 9/10/69/70 + cây mai/đào 13/14
+             + biển 26/33 + trang trí 23–25.
+  - Cổng: 71 + cây hoa hai bên + trang trí Tết.
+  - Xen kẽ nhà cao/thấp; tránh lặp một mẫu nhà liên tục.
+  - Quầy bán hàng quay mặt về phía đường hoặc lối đi bộ,
+    không lấn vào 3 làn chạy.
+
+04. CHẶNG 2 — ĐANG CHUYỂN ĐỔI
+======================================================================
+
+KIẾN TRÚC, CÔNG TRÌNH
+  [40] Giàn giáo — đặt cạnh hoặc phía trước nhà đang thi công.
+  [41] Kiosk thông tin kỹ thuật số — trên vỉa hè.
+  [42] Đèn đường gắn cờ Việt Nam — dọc tuyến phố.
+  [43] Nhà mái ngói một tầng, sắc xanh tím hiện đại.
+  [44] Nhà mái ngói hai tầng, sắc xanh tím hiện đại.
+  [45] Cửa hàng hiện đại, mái che sọc đỏ trắng.
+  [57] Khung nhà cao tầng đang xây.
+  [64] Cụm hai công trình cao tầng đang xây, có phần nối.
+  [65] Công trình cao tầng đang hoàn thiện từng phần.
+  [66] Nhà phố hiện đại nhiều tầng, mặt tiền kính.
+  [67] Nhà góc hiện đại, mặt tiền kính rộng.
+  [68] Nhà phố hiện đại nhiều tầng, viền xanh.
+  [72] Cầu / công trình thi công bắc ngang đường;
+       căn trụ và khoảng thông xe, dùng làm điểm nhấn chuyển cảnh.
+
+GỢI Ý CỤM GHÉP
+  - Dãy phố đổi mới: 43–45 hoặc 66–68 + 41 + 42.
+  - Công trường: 57/64/65 + giàn giáo 40 + biển thi công 27.
+  - Cụm cầu thi công: 72 + nhà đang xây ở hai bên đường.
+  - Xe cẩu 49, ống cống 50 và rào 51 là vật cản gameplay;
+    chỉ đặt trong làn chạy khi có logic vượt chướng ngại.
+  - Biển công trường và giàn giáo bên vỉa hè là trang trí,
+    không tự biến thành vật cản gameplay.
+
+05. CHẶNG 3 — TƯƠNG LAI
+======================================================================
+
+KIẾN TRÚC VÀ HẠ TẦNG
+  [58] Cửa hàng công nghệ, một tầng.
+  [59] Nhà phố tương lai, nhiều tầng, mặt tiền cong.
+  [60] Cửa hàng tương lai, nhiều tầng, mái che sọc.
+  [61] Tòa nhà tương lai mặt kính bo góc.
+  [62] Tháp cao tương lai, dạng nhọn.
+  [63] Tháp tương lai dạng cong.
+  [73] Cầu đường sắt trên cao.
+  [74] Tàu cao tốc — đặt trên mặt ray / mặt cầu 73,
+       không đặt trực tiếp trên làn đường chạy.
+
+GỢI Ý CỤM GHÉP
+  - Phố tương lai: 58–61 + màn hình 28/29/30 + biển 34.
+  - Đường chân trời: 62/63 đặt lùi về phía ngoài vỉa hè.
+  - Cầu và tàu: 73 + 74; căn hướng tàu theo trục cầu,
+    bảo đảm chân tàu nằm trên mặt cầu.
+  - Dùng cây xanh để giảm cảm giác dày đặc của công trình.
+  - 73/74 là cảnh quan trên cao, không phải vật cản nhảy/trượt.
+
+06. VẬT CẢN GAMEPLAY — CHỈ ĐẶT TRONG LÀN CHẠY
+======================================================================
+
+                    NÉ               NHẢY              TRƯỢT / CHUI
+  Chặng 1           [46]             [47]              [48]
+  Hiện tại          Xe ô tô đỏ       Chim bồ câu       Rào đơn giản
+
+  Chặng 2           [49]             [50]              [51]
+  Chuyển đổi        Xe cần cẩu       Ống bê tông       Rào hiện đại
+
+  Chặng 3           [52]             [53]              [54]
+  Tương lai         Xe buýt          Chó robot         Khung công nghệ
+
+  - NÉ: chuyển sang làn trống. Kiểm tra bề rộng collider thực tế.
+  - NHẢY: vượt lên trên. Collider cần phù hợp chiều cao animation.
+  - TRƯỢT: chui dưới. Để khoảng trống đủ cho tư thế trượt.
+  - Developer gắn collider, trigger, tag/layer và logic spawn theo
+    hệ gameplay hiện có; prefab mỹ thuật không thay thế logic đó.
+  - Không chắn đồng thời cả ba làn nếu người chơi không có đường
+    vượt hợp lệ. Kiểm tra khoảng cách phản ứng và chuỗi vật cản.
+  - Chim 47 ưu tiên một con hoặc cụm ít con.
+  - Không dùng chậu/bồn cây giữa đường làm vật cản.
+
+07. VẬT PHẨM THU THẬP
+======================================================================
+
+  [55] Đồng xu hoa mai — coin pickup, đặt theo làn chạy.
+  [56] Khung sticker — dùng khi cần phần khung hiển thị sticker.
+       Không mặc định ghép thêm khung nếu prefab sticker đã có khung.
+
+  Bộ 6 sticker:
+    asset_BinhAn   — Bình An
+    asset_DinhMui  — Đinh Mùi
+    asset_HoaMai   — Hoa Mai
+    asset_PhatTai  — Phát Tài
+    asset_PhucLoc  — Phúc Lộc
+    asset_SumVay   — Sum Vầy
+
+  - Bình An là mẫu chuẩn về hướng và tỷ lệ bộ sticker.
+  - Đặt vật phẩm trên đường đi hợp lệ, tại cao độ thu thập phù hợp.
+  - Không để coin/sticker nằm trong collider hoặc xuyên vật cản.
+  - Trigger, điểm thưởng, animation xoay và hiệu ứng thu thập
+    do developer xử lý theo hệ thống gameplay.
+
+08. TRANG TRÍ DÙNG CHUNG — TRA CỨU THEO SỐ HIỆU
+======================================================================
+
+CÂY VÀ CHẬU / BỒN CÂY
+  [13] Cây mai vàng — chợ Tết, cổng, mặt tiền.
+  [14] Cây đào hồng — chợ Tết, cổng, mặt tiền.
+  [15] Cây xanh tán tròn — dọc hai bên đường.
+  [16] Cây xanh tán rộng — xen kẽ cây 15.
+  [17] Bụi hoa vàng — trước nhà hoặc đặt trong bồn phù hợp.
+  [18] Chậu tròn đất nung — cây / bụi nhỏ phù hợp kích thước.
+  [19] Chậu vuông tím — cây / bụi nhỏ, cạnh mặt tiền.
+  [20] Bồn cây vuông có viền gỗ — cụm cây cảnh ven đường.
+  [21] Chậu chữ nhật sâu — dọc mặt tiền / cửa kính.
+  [22] Bồn chữ nhật thấp — dọc mặt tiền / mép khu trang trí.
+
+  Cụm gợi ý:
+    13/14 + 18/19 (nếu tỷ lệ và miệng chậu phù hợp).
+    17 + 20/21/22 (căn số bụi theo chiều dài bồn).
+    15/16 đặt trực tiếp trên vỉa hè hoặc phối bồn phù hợp.
+  Không bắt buộc ghép cây vào chậu nếu hình học không khớp.
+  Căn gốc cây vào lòng chậu, tránh để gốc nổi hoặc xuyên đáy.
+
+TRANG TRÍ TẾT
+  [23] Dải chúc mừng năm mới dọc — treo tường, cột.
+  [24] Biển chúc mừng năm mới ngang — treo trên mặt tiền.
+  [25] Dây pháo Tết trang trí — treo cạnh cửa hoặc cột.
+  Ghép với nhà, quầy Tết, cổng; không để lơ lửng giữa đường.
+
+BIỂN HIỆU / CHỈ DẪN / MÀN HÌNH
+  [26] Biển Chợ Tết — gắn mặt tiền hoặc gần cụm gian hàng.
+  [27] Biển Đang thi công — cạnh giàn giáo/công trình.
+  [28] Màn hình điện tử đứng, họa tiết Tết — trên vỉa hè.
+  [29] Biển công nghệ gắn tường — mặt tiền hiện đại/tương lai.
+  [30] Trụ hiển thị chip — vỉa hè công nghệ, khu tương lai.
+  [31] Khung biển đỏ gắn tường — gần mặt tiền cửa hàng;
+       phần mặt biển trống có thể dùng nội dung phù hợp nếu cần.
+  [32] Biển bãi giữ xe — vỉa hè khu phố hiện tại.
+  [33] Biển lối vào Chợ Tết — đầu cụm gian hàng.
+  [34] Biển bãi giữ xe hiện đại — vỉa hè chặng 2/3.
+
+  - Biển 29/31 cần mặt tường hoặc điểm gắn đỡ phía sau.
+  - Biển 27/32/33/34, kiosk 41 và trụ 28/30 đặt chân trên nền.
+  - Trang trí Tết có thể dùng xuyên suốt 3 chặng; chọn mật độ
+    và phối với ngôn ngữ kiến trúc của từng chặng.
+
+09. CHECKLIST KHI DỰNG SCENE
+======================================================================
+
+  [ ] Dùng module 75 và kiểm tra mối nối.
+  [ ] Mặt tiền nhà/quầy hướng vào đường; đồ trang trí nằm trên vỉa hè.
+  [ ] Cụm cây/chậu, biển/tường, giàn giáo/nhà được căn khớp.
+  [ ] Cổng/cầu/trụ không chắn làn chạy ngoài thiết kế gameplay.
+  [ ] Tàu 74 đặt đúng trên cầu 73.
+  [ ] Vật cản đúng chặng, đúng cơ chế né/nhảy/trượt.
+  [ ] Coin và sticker có vùng thu thập hợp lệ.
+  [ ] Giữ material Unlit/Texture và texture import đã tối ưu.
+  [ ] Không tự Apply Overrides vào prefab gốc nếu chỉ chỉnh bố cục.
+  [ ] Kiểm tra Scene Test và Play Mode trước khi bàn giao.
+
+======================================================================
+Ghi chú: Các vị trí, cụm ghép và mật độ trong tài liệu là hướng dẫn
+bố trí. Tọa độ spawn, collider và khoảng cách gameplay cần được
+developer kiểm tra với controller nhân vật và hệ thống sinh đường.
+======================================================================
