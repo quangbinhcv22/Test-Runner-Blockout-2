@@ -1,6 +1,6 @@
 TECHRUSH | HƯỚNG DẪN SỬ DỤNG ASSET 3D
 Tài liệu bàn giao cho Developer — Scene / Level Design
-Cập nhật: 02/12/2026
+Cập nhật: 02/12/2026 — bản hướng dẫn sau chỉnh biển hai mặt
 ======================================================================
 
 MỤC ĐÍCH
@@ -9,14 +9,18 @@ MỤC ĐÍCH
 - Các cụm ghép là gợi ý bố trí mỹ thuật, không phải prefab ghép sẵn.
 - Dùng kích thước chuẩn đã thiết lập; xem Scene Test để đối chiếu
   hướng mặt tiền, vị trí và tỷ lệ thực tế.
+- Thư viện hiện hành: 78 prefab (72 prefab đánh số + 6 sticker).
+- Không sử dụng các số hiệu đã loại bỏ; không tự đánh lại số.
 
 01. SƠ ĐỒ TỔNG QUAN
 ======================================================================
 
 TECHRUSH
 |
-+-- NỀN ĐƯỜNG DÙNG CHUNG
-|   +-- [75] Đường + bó vỉa + hai vỉa hè
++-- NỀN ĐƯỜNG THEO CHẶNG (cùng mesh, khác texture)
+|   +-- [75] Chặng 1: gạch đỏ
+|   +-- [76] Chặng 2: gạch trắng xám
+|   +-- [77] Chặng 3: gạch xám xanh tối, đường hiện đại
 |
 +-- CHẶNG 1 — HIỆN TẠI
 |   +-- Nhà phố: 1–8, 11–12
@@ -41,16 +45,21 @@ TECHRUSH
 |   +-- Cây, chậu, bồn cây: 13–22
 |   +-- Trang trí Tết: 23–25
 |   +-- Biển hiệu / biển chỉ dẫn / màn hình: 26–34
+|   +-- Biển hai mặt, xoay 180°: 23, 26, 29, 31, 32, 33, 34
+|       (xem mục 09 — hướng đặt hai bên đường)
 |
 +-- VẬT PHẨM THU THẬP
     +-- [55] Đồng xu hoa mai
-    +-- [56] Khung sticker
     +-- 6 prefab sticker riêng (xem mục 07)
 
-02. NỀN ĐƯỜNG — DÙNG CHUNG CẢ 3 CHẶNG
+02. NỀN ĐƯỜNG — CHỌN THEO CHẶNG
 ======================================================================
 
-[75] Module đường hợp nhất
+[75] Chặng 1 — đường hợp nhất, gạch đỏ.
+[76] Chặng 2 — đường hợp nhất, gạch trắng xám.
+[77] Chặng 3 — đường graphite, viền cyan nhẹ, gạch xám xanh tối.
+
+THÔNG SỐ CHUNG (75/76/77 cùng hình học và UV)
   - Một mesh, một material, một texture; đường 3 làn ở giữa.
   - Mặt đường: 7,5 x 7,5 m.
   - Mỗi bên: 20 x 10 viên gạch 0,75 m; bó vỉa rộng 0,25 m.
@@ -58,11 +67,12 @@ TECHRUSH
   - Lặp module theo trục X local, bước 7,5 m (với scale 1).
   - Giữ cùng hướng và cùng cao độ để các đầu module nối khít.
   - Nếu hệ thống chạy theo trục Z world, xoay đồng bộ cả cụm sao
-    cho trục dài local X trùng hướng chạy.
+    cho trục local X (chiều nối 7,5 m) trùng hướng chạy.
   - Collider mặt đường nên dùng collider đơn giản của gameplay;
     mesh mỹ thuật không có đáy, không tự coi là khối đặc.
-  - Dùng [75] làm nền chính; không xếp thêm lớp mặt đường / vỉa hè
-    khác lên trên gây chồng mặt và z-fighting.
+  - Chọn [75], [76] hoặc [77] theo chặng; không xếp chồng các module.
+  - Nối các module cùng loại theo chiều dài; khi đổi chặng,
+    hình học vẫn khớp nhưng màu texture thay đổi có chủ đích.
 
 MẶT BẰNG MINH HỌA (không theo tỷ lệ)
 
@@ -74,7 +84,7 @@ MẶT BẰNG MINH HỌA (không theo tỷ lệ)
     Nhà / cây / biển |       |   ^   |       | Nhà / cây / biển
                      |       |   |   |       |
                      +-------+-------+-------+
-                         Nối module [75]
+                         Nối module [75/76/77]
 
 03. CHẶNG 1 — HIỆN TẠI
 ======================================================================
@@ -184,8 +194,6 @@ GỢI Ý CỤM GHÉP
 ======================================================================
 
   [55] Đồng xu hoa mai — coin pickup, đặt theo làn chạy.
-  [56] Khung sticker — dùng khi cần phần khung hiển thị sticker.
-       Không mặc định ghép thêm khung nếu prefab sticker đã có khung.
 
   Bộ 6 sticker:
     asset_BinhAn   — Bình An
@@ -224,38 +232,114 @@ CÂY VÀ CHẬU / BỒN CÂY
   Căn gốc cây vào lòng chậu, tránh để gốc nổi hoặc xuyên đáy.
 
 TRANG TRÍ TẾT
-  [23] Dải chúc mừng năm mới dọc — treo tường, cột.
+  [23] Dải chúc mừng năm mới dọc hai mặt — treo tường, cột.
   [24] Biển chúc mừng năm mới ngang — treo trên mặt tiền.
   [25] Dây pháo Tết trang trí — treo cạnh cửa hoặc cột.
   Ghép với nhà, quầy Tết, cổng; không để lơ lửng giữa đường.
 
 BIỂN HIỆU / CHỈ DẪN / MÀN HÌNH
-  [26] Biển Chợ Tết — gắn mặt tiền hoặc gần cụm gian hàng.
+  [26] Biển Chợ Tết hai mặt — gắn hông tường gần cụm gian hàng.
   [27] Biển Đang thi công — cạnh giàn giáo/công trình.
   [28] Màn hình điện tử đứng, họa tiết Tết — trên vỉa hè.
-  [29] Biển công nghệ gắn tường — mặt tiền hiện đại/tương lai.
+  [29] Biển công nghệ hai mặt, gắn hông tường — chặng 2/3.
   [30] Trụ hiển thị chip — vỉa hè công nghệ, khu tương lai.
-  [31] Khung biển đỏ gắn tường — gần mặt tiền cửa hàng;
-       phần mặt biển trống có thể dùng nội dung phù hợp nếu cần.
-  [32] Biển bãi giữ xe — vỉa hè khu phố hiện tại.
-  [33] Biển lối vào Chợ Tết — đầu cụm gian hàng.
-  [34] Biển bãi giữ xe hiện đại — vỉa hè chặng 2/3.
+  [31] Biển QUÀ TẾT gắn tường — gần mặt tiền cửa hàng;
+       cả hai mặt đọc đúng chiều.
+  [32] Biển bãi giữ xe hai mặt — chặng 1/2.
+  [33] Biển lối vào Chợ Tết hai mặt — đầu cụm gian hàng.
+  [34] Biển bãi giữ xe hiện đại hai mặt — chặng 2/3.
 
-  - Biển 29/31 cần mặt tường hoặc điểm gắn đỡ phía sau.
+  - 23, 26, 29, 31, 32, 33, 34 là nhóm đã cập nhật hai mặt.
+    Xem mục 09 để chọn chiều xoay và hướng mũi tên chính xác.
+  - Biển 26/29/31 cần điểm gắn đỡ ở hông tường.
   - Biển 27/32/33/34, kiosk 41 và trụ 28/30 đặt chân trên nền.
   - Trang trí Tết có thể dùng xuyên suốt 3 chặng; chọn mật độ
     và phối với ngôn ngữ kiến trúc của từng chặng.
 
-09. CHECKLIST KHI DỰNG SCENE
+09. HƯỚNG DẪN ĐẶT ASSET Ở HAI BÊN ĐƯỜNG
 ======================================================================
 
-  [ ] Dùng module 75 và kiểm tra mối nối.
+A. NHÓM HAI MẶT — DÙNG CÙNG MỘT PREFAB, XOAY 180° QUANH Y
+
+  ID       MẶT TRƯỚC               MẶT SAU
+  ------------------------------------------------------------------
+  23       Chúc mừng năm mới       Cùng nội dung, đúng chiều chữ
+  26       CHỢ TẾT                 CHỢ TẾT
+  29       Hình công nghệ          Cùng nội dung hình công nghệ
+  31       QUÀ TẾT                 QUÀ TẾT
+  ------------------------------------------------------------------
+  32       P / BÃI GIỮ XE  --->    P / BÃI GIỮ XE  <---
+  33       LỐI VÀO CHỢ TẾT <---    LỐI VÀO CHỢ TẾT --->
+  34       P / BÃI GIỮ XE  --->    P / BÃI GIỮ XE  <---
+  ------------------------------------------------------------------
+
+  - 23: treo dọc ở cột hoặc tường. Có thể xoay 180° để đổi mặt.
+  - 26/29/31: biển gắn hông tường. Khi đổi từ bên này sang bên
+    kia đường, xoay 180° quanh trục Y để chân gắn đổi phía.
+    Căn chân gắn sát mặt tường; mặt biển nhô về phía vỉa hè.
+  - 32/33/34: biển đứng chỉ đường. Hai mặt có UV nội dung riêng
+    trong cùng một texture atlas. Chọn mặt có mũi tên chỉ đúng
+    vị trí đích thực tế, không chọn theo số hiệu một cách máy móc.
+
+  VÍ DỤ MẶT BẰNG (chỉ minh họa đổi bên, không theo tỷ lệ)
+
+       VỈA HÈ TRÁI          ĐƯỜNG 3 LÀN         VỈA HÈ PHẢI
+       [TƯỜNG]--[BIỂN]     |    |    |    |     [BIỂN]--[TƯỜNG]
+           bản A          |    |    |    |         bản A
+                          |    ^    |    |       xoay Y +180°
+                               |
+                           Hướng chạy
+
+  - Chọn instance trong Hierarchy; Inspector > Transform >
+    Rotation Y: cộng 180° so với hướng đang dùng ở bên đối diện.
+  - Giữ Scale dương; KHÔNG mirror bằng Scale âm.
+  - Không cần tạo prefab trái/phải riêng hoặc sửa prefab gốc.
+  - Hướng Y ban đầu phụ thuộc hướng tuyến đường. Không mặc định
+    mọi prefab có mặt trước ở Rotation Y = 0°.
+  - Sau khi xoay, dịch instance về đúng vị trí gắn hoặc đặt trụ.
+  - Kiểm tra từ camera gameplay: chữ đọc đúng, chân gắn không
+    xuyên tường, biển không lấn đường; mũi tên chỉ đúng đích.
+  - Mũi tên trong bảng là trái/phải khi nhìn trực diện từng mặt,
+    không phải hướng cố định trong hệ tọa độ world.
+
+B. NHÓM MÔI TRƯỜNG CÓ THỂ BỐ TRÍ Ở CẢ HAI VỈA HÈ
+
+  - Nhà/quầy hiện tại: 1–12, 69–70.
+  - Nhà/công trình chuyển đổi: 43–45, 57, 64–68.
+  - Nhà/tháp tương lai: 58–63.
+  - Cây/chậu/bồn: 13–22; xoay tự nhiên nếu phù hợp hình khối.
+  - Đèn đường, giàn giáo, kiosk: 39–42.
+  - Trang trí và biển còn lại: 24, 25, 27, 28, 30.
+
+  Với nhà, quầy, kiosk và biển một mặt: xoay quanh Y để mặt
+  chính hướng vào đường hoặc lối đi. Khi đặt ở vỉa hè đối diện,
+  thường cần đổi hướng 180°. Đây là quy tắc bố trí, KHÔNG có
+  nghĩa các asset này đều có texture hai mặt giống nhau.
+  Riêng 24/25/27/28/30 chưa được xác nhận trong đợt chỉnh biển
+  hai mặt; kiểm tra mặt chính trước khi đặt.
+
+C. KHÔNG ÁP DỤNG QUY TẮC ĐỔI BÊN MỘT CÁCH MÁY MÓC
+
+  - 75/76/77: module nền đường; căn hướng nối.
+  - 46–54: vật cản gameplay; theo hướng chạy và collider.
+  - 55 và sáu sticker: đặt theo làn và hướng pickup.
+  - 71/72/73: cổng/cầu; căn hướng bắc ngang hoặc theo thiết kế.
+  - 74: tàu, phải cùng hướng với cầu 73.
+
+10. CHECKLIST KHI DỰNG SCENE
+======================================================================
+
+  [ ] Dùng đúng module 75/76/77 theo chặng và kiểm tra mối nối.
   [ ] Mặt tiền nhà/quầy hướng vào đường; đồ trang trí nằm trên vỉa hè.
   [ ] Cụm cây/chậu, biển/tường, giàn giáo/nhà được căn khớp.
   [ ] Cổng/cầu/trụ không chắn làn chạy ngoài thiết kế gameplay.
   [ ] Tàu 74 đặt đúng trên cầu 73.
   [ ] Vật cản đúng chặng, đúng cơ chế né/nhảy/trượt.
   [ ] Coin và sticker có vùng thu thập hợp lệ.
+  [ ] 23/26/29/31 dùng đúng mặt khi đặt ở hai bên đường.
+  [ ] 32/33/34 đọc đúng chữ và chỉ mũi tên đúng vị trí đích.
+  [ ] Đổi bên bằng Rotation Y +180°, không dùng Scale âm.
+  [ ] Chân biển gắn sát tường, chân trụ đặt trên vỉa hè.
   [ ] Giữ material Unlit/Texture và texture import đã tối ưu.
   [ ] Không tự Apply Overrides vào prefab gốc nếu chỉ chỉnh bố cục.
   [ ] Kiểm tra Scene Test và Play Mode trước khi bàn giao.
